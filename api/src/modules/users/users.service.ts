@@ -5,7 +5,7 @@ import { drizzle } from 'drizzle-orm/postgres-js'
 import { DRIZZLE } from '../../database/database.provider.js'
 import { type DrizzleDB} from '../../database/database.type.js'
 import * as schema from '../../database/schema/schema.js'
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 
 @Injectable()
 export class UsersService {
@@ -16,8 +16,16 @@ export class UsersService {
     return 'This action adds a new user';
   }
 
-  findAll() {
-    return `This action returns all users`;
+
+  async findAll() {
+    const fullName = sql<string>`CONCAT_WS(' ', NULLIF(TRIM(${schema.users.firstName}), ' '), NULLIF(TRIM(${schema.users.lastName}), ''))`;
+    return await this.db
+      .select({
+        email: schema.users.email,
+        fullName: fullName
+      })
+      .from(schema.users)
+      .limit(100);
   }
 
   async findOne(id: string) {
