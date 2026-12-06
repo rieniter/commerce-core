@@ -4,8 +4,9 @@ import * as dotenv from "dotenv";
 import { expand } from 'dotenv-expand';
 
 expand(dotenv.config());
+const dbURL = process.env.DATABASE_URL_TEST ?? process.env.DATABASE_URL
 
-if(!process.env.DATABASE_URL){
+if(!dbURL){
   throw new Error('DATABASE_URL environment variable is missing in api/.env');
 }
 
@@ -14,7 +15,7 @@ export default defineConfig({
   schema: "./src/database/schema/schema.ts",
   out: "./src/database/migrations",
   dbCredentials:{
-    url: process.env.DATABASE_URL,
+    url: dbURL,
   },
   verbose: true,
   strict: true,

@@ -9,6 +9,6 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.spec.ts'],
-    exclude: ['**/*.int-spec.ts']
+    exclude: ['**/*.int-spec.ts', '**/*.e2e-spec.ts']
   },
 });

@@ -20,10 +20,7 @@ export class UsersService {
   async findAll() {
     const fullName = sql<string>`CONCAT_WS(' ', NULLIF(TRIM(${schema.users.firstName}), ' '), NULLIF(TRIM(${schema.users.lastName}), ''))`;
     return await this.db
-      .select({
-        email: schema.users.email,
-        fullName: fullName
-      })
+      .select()
       .from(schema.users)
       .limit(100);
   }

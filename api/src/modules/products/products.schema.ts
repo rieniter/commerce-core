@@ -15,10 +15,10 @@ export const products = pg.pgTable('products',{
         pg.check('unit_price_non_negative', sql`${table.unitPrice} >= 0`)
     ]
 );
-
+/*
 export const productsCategories = pg.pgTable('productsCategories', {
     productID: pg.uuid().notNull().references(() => products.id, {onDelete:'cascade'}),
-    categoryID: pg.uuid().notNull().references(() => categories.id, {onDelete: 'cascade'})
+    categoryID: pg.integer().notNull().references(() => categories.id, {onDelete: 'cascade'})
 }, (table) => [
     pg.primaryKey({columns:[table.productID, table.categoryID]})
 ]);
@@ -27,3 +27,4 @@ export const productsCategories = pg.pgTable('productsCategories', {
 export const productsRelations = relations(products, ({many}) => ({
     productCategories: many(productsCategories)
 }));
+*/
