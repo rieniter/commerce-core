@@ -60,6 +60,7 @@ jobs:
       - name: Run tests
         env:
           NODE_ENV: test
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/app_testpp
           DATABASE_URL_TEST: postgresql://postgres:postgres@localhost:5432/app_test
         run: |
           pnpm --filter api test
