@@ -3,7 +3,8 @@ import * as path from "path"
 import * as dotenv from "dotenv";
 import { expand } from 'dotenv-expand';
 
-expand(dotenv.config());
+//expand(dotenv.config());
+dotenv.config({path:'.env'});
 const dbURL = process.env.DATABASE_URL_TEST ?? process.env.DATABASE_URL
 
 if(!dbURL){
